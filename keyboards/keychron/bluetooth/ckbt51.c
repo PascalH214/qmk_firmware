@@ -164,7 +164,7 @@ void ckbt51_send_cmd(uint8_t* payload, uint8_t len, bool ack_enable, bool retry)
     }
     gpio_write_pin_high(CKBT51_INT_INPUT_PIN);
 
-    uint16_t checksum = 0;
+    uint16_t checksum __attribute__((unused)) = 0;
     for (i = 0; i < len; i++)
         checksum += payload[i];
 
@@ -403,7 +403,7 @@ void ckbt51_radio_test(uint8_t channel) {
 }
 
 void ckbt51_dfu_tx(uint8_t rsp, uint8_t* data, uint8_t len, uint8_t sn) {
-    uint16_t checksum        = 0;
+    uint16_t checksum __attribute__((unused)) = 0;
     uint8_t  buf[RAW_EPSIZE] = {0};
     uint8_t  i               = 0;
 
