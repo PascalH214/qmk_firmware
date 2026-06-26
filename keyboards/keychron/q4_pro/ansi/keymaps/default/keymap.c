@@ -69,3 +69,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,  _______,  _______,  _______,  _______,  BAT_LVL,  _______,  _______,  _______,  _______,  _______,                      _______,
         _______,  _______,  _______,                                _______,                                _______,  _______,  _______,  _______),
 };
+
+void keyboard_post_init_user(void) {
+    // Forces the color to purple (Hue 191, Sat 255, Val 255) on boot
+    rgblight_sethsv_noeeprom(191, 255, 255);
+}
